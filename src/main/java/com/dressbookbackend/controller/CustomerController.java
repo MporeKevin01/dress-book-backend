@@ -57,4 +57,10 @@ public class CustomerController {
 
         return service.byLastName(lastName);
     }
+
+    @GetMapping("/of-tailor/{tailorId}")
+    public List<Customer> customersOfTailor(
+        @PathVariable UUID tailorId) {
+    return service.customersOfTailor(tailorId);
+    } 
 }

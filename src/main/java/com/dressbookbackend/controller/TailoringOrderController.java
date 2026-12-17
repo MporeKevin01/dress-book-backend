@@ -67,13 +67,11 @@ public class TailoringOrderController {
     }
 
     // B2 - ORDERS BY STATUS
-
-    @GetMapping("/status/{status}")
+    @GetMapping("/by-status")
     public List<TailoringOrder> getOrdersByStatus(
-            @PathVariable TailoringStatus status) {
-
-        return service.getOrdersByStatus(status);
-    }
+        @RequestParam TailoringStatus status) {
+    return service.getOrdersByStatus(status);
+}
 
     // B3 - ORDERS BETWEEN DATES
 

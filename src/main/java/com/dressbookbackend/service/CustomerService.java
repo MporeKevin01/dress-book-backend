@@ -1,5 +1,6 @@
 package com.dressbookbackend.service;
 
+import com.dressbookbackend.repository.TailoringOrderRepository;
 import com.dressbookbackend.entity.Customer;
 import com.dressbookbackend.repository.CustomerRepository;
 import org.springframework.stereotype.Service;
@@ -12,11 +13,19 @@ import java.util.UUID;
 public class CustomerService {
 
     private final CustomerRepository repository;
+    private final TailoringOrderRepository orderRepository;
 
-    public CustomerService(CustomerRepository repository) {
-        this.repository = repository;
+    public CustomerService(
+        CustomerRepository repository,
+        TailoringOrderRepository orderRepository) {
+    this.repository = repository;
+    this.orderRepository = orderRepository;
+
     }
-
+     
+    public List<Customer> customersOfTailor(UUID tailorId) {
+    return orderRepository.customersOfTailor(tailorId);
+    }
     // A - CREATE
 
     public String save(Customer customer) {

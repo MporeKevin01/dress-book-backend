@@ -13,30 +13,27 @@ public class AlterationController {
 
     private final AlterationService service;
 
-    public AlterationController(
-            AlterationService service) {
-
+    public AlterationController(AlterationService service) {
         this.service = service;
     }
 
     // E1 - SAVE ALTERATION
-
-    @PostMapping("/save/{orderId}")
+    @PostMapping("/save")
     public String save(
-            @PathVariable UUID orderId,
+            @RequestParam UUID tailoringOrderId,
             @RequestBody Alteration alteration) {
-
-        return service.save(
-                orderId,
-                alteration);
+        return service.save(tailoringOrderId, alteration);
     }
 
     // E2 - ALTERATION HISTORY
-
-    @GetMapping("/history/{phone}")
-    public List<Alteration> history(
-            @PathVariable String phone) {
-
+    @GetMapping("/customer/{phone}")
+    public List<Alteration> history(@PathVariable String phone) {
         return service.history(phone);
+    }
+
+    // E3 - DELETE ALTERATION
+    @DeleteMapping("/delete/{id}")
+    public String delete(@PathVariable UUID id) {
+        return service.delete(id);
     }
 }

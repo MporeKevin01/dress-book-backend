@@ -57,4 +57,16 @@ public class AlterationService {
 
         return alterationRepository.history(phone);
     }
+
+    public String delete(UUID id) {
+    Alteration alteration = alterationRepository.findById(id).orElse(null);
+
+    if (alteration == null) {
+        return "Alteration does not exist";
+    }
+
+    alterationRepository.delete(alteration);
+    return "Alteration deleted successfully";
+    }
+
 }
